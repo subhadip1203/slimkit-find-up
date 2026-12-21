@@ -1,0 +1,65 @@
+{
+  "name": "@slimkit/find-up",
+  "version": "0.1.0",
+  "description": "Find files and directories by walking up parent directories. Zero-dependency drop-in replacement for find-up.",
+  "keywords": [
+    "find",
+    "find-up",
+    "search",
+    "parent",
+    "directory",
+    "zero-dependency"
+  ],
+  "homepage": "https://github.com/subhadip1203/slimkit-find-up#readme",
+  "bugs": {
+    "url": "https://github.com/subhadip1203/slimkit-find-up/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/subhadip1203/slimkit-find-up.git"
+  },
+  "license": "MIT",
+  "author": "subhadip1203",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:pack": "node scripts/verify-package.mjs",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build && npm run typecheck && npm test && npm run test:pack"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^3.2.0",
+    "find-up": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
